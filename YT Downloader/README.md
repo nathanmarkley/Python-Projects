@@ -26,6 +26,14 @@ Works on **macOS** and **Windows**.
 | ffmpeg | Merges video and audio (only for "Best quality") |
 | certifi | Fixes SSL certificate errors on macOS |
 
+## Download the app
+
+1. **Choose a folder on your computer to keep the app in**, for example your `Documents` folder. Avoid `Downloads` or the Desktop if you tidy those often, because the app needs to stay in one place.
+2. Get the files, either way:
+   - **Download ZIP:** on this repository's GitHub page, click the green **Code** button, then **Download ZIP**. Unzip it and move the downloader folder into the folder you chose.
+   - **Git:** open Terminal (Mac) or Command Prompt (Windows), go to the folder you chose, and run `git clone` with this repository's URL.
+3. Remember where the downloader folder is (the one containing `youtubedownloader.py` and this README). You'll go there each time you run the app.
+
 ## Setup on macOS
 
 1. Install **Python** from [python.org](https://www.python.org/downloads/).
@@ -46,10 +54,13 @@ Works on **macOS** and **Windows**.
    python3 -m pip install -U "yt-dlp[default]" certifi
    ```
 
-5. **Run the app**:
+5. **Run the app.** First go to the downloader folder, then start it:
    ```bash
+   cd ~/Documents/YouTube-Downloader
    python3 youtubedownloader.py
    ```
+   Replace `~/Documents/YouTube-Downloader` with where you put the folder.
+   **Shortcut:** type `cd ` (with a space), drag the downloader folder from Finder into the Terminal window, and press Return. Terminal fills in the path for you.
 
 ## Setup on Windows
 
@@ -67,16 +78,19 @@ Works on **macOS** and **Windows**.
    py -m pip install -U "yt-dlp[default]" certifi
    ```
 
-4. **Run the app**:
+4. **Run the app.** First go to the downloader folder, then start it:
    ```powershell
+   cd "$HOME\Documents\YouTube-Downloader"
    py youtubedownloader.py
    ```
+   Replace the path with where you put the folder.
+   **Shortcut:** open the downloader folder in File Explorer, click the address bar, type `cmd` and press Enter. A Command Prompt opens already in that folder, so you can just run `py youtubedownloader.py`.
 
 ## How to use
 
 1. Paste a YouTube link into the white box.
 2. Choose a **Quality** from the dropdown.
-3. Click **Select** and choose where to save the file.
+3. Click **Select** and choose the folder on your computer where the downloaded video should be saved (for example `Downloads`, `Movies` or `Videos`). The folder you pick is shown in the app; it stays selected until you close the app.
 4. Click **DOWNLOAD** (or press Enter).
 5. Watch the progress bar. For "Best quality" it fills twice (video, then audio) and then merges.
 6. When the status turns green, your file is in the folder you picked.
@@ -85,6 +99,7 @@ Works on **macOS** and **Windows**.
 
 | Problem | Fix |
 |---|---|
+| `can't open file ... youtubedownloader.py` / `No such file or directory` | You're not in the downloader folder. `cd` into it first (see "Run the app"). |
 | `No module named 'yt_dlp'` | Run the pip install step again, using the same Python you start the app with. |
 | `CERTIFICATE_VERIFY_FAILED` (macOS) | Run `python3 -m pip install certifi`, or open `/Applications/Python 3.x/Install Certificates.command`. |
 | "Best quality needs ffmpeg" | Install ffmpeg (step 3 on macOS, step 2 on Windows), or choose "Single file, no merging". |
